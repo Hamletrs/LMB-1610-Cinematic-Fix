@@ -6,15 +6,40 @@ A standalone native DLL for testing broken black lines during cutscenes. It sets
 
 [Download v1.0.0](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/tag/v1.0.0) · [Technical notes and testing](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md)
 
-## What has been tested
+## Before and after
 
-The native loader reported `ACTIVE` and the game presented a 1920×1200 frame on an RTX 4060 Laptop GPU with the Series S profile. The setup used DLSS Balanced, Ray Reconstruction and Streamline Frame Generation configured at 4×. The test confirmed startup and activation. Visual correction, frame pacing and long-session stability still need validation. No FPS improvement is claimed.
+| Before · Fix off | After · Fix on |
+| :---: | :---: |
+| [![Black bands split by thin strips of the scene above and below the airport cutscene](docs/images/before.png)](docs/images/before.png) | [![The airport cutscene fills the frame with the subtitle still visible](docs/images/after.png)](docs/images/after.png) |
+
+In the left capture, strips of the scene show through the black bars at the top and bottom. On the right, the bars are gone and the subtitle remains visible. These are separate captures of the same shot. Click either image to inspect it at full size.
+
+**Test setup** · LMB 0.8.1, Series S profile, 1920×1200 SDR, RTX 4060 Laptop GPU, DLSS Balanced, Ray Reconstruction and Streamline Frame Generation configured at 4×. This comparison covers one cutscene. Frame pacing and long-session stability remain untested.
 
 ## Install
 
 1. Close the game. Download the release ZIP and its SHA-256 file. Check the ZIP with PowerShell using `Get-FileHash .\LMB-1610-Cinematic-Fix-v1.0.0-win64.zip -Algorithm SHA256`.
 2. Extract the archive outside the game. Copy the two files from its **mods** folder into the **mods** folder next to the LMB launcher. Keep the original executables and configuration. No proxy DLL or separate ASI loader is needed.
 3. Start LMB normally with native mods enabled. Open `mods\LMB1610CinematicFix.dll.log` and read the newest line.
+
+### Mods folder and launcher
+
+```text
+LMB/
+├── larp-launcher.exe
+└── mods/
+    ├── LMB1610CinematicFix.dll
+    ├── LMB1610CinematicFix.dll.enable
+    └── LMB1610CinematicFix.dll.log     (created at startup)
+```
+
+In the launcher's **Mods** tab, look for **LMB1610CinematicFix.dll** with the **Native DLL** label and the toggle switched on.
+
+![LMB Mods tab showing LMB1610CinematicFix.dll enabled as a native x64 DLL](docs/images/launcher-mods.png)
+
+### Confirm activation
+
+The toggle lets LMB load the DLL. Check the latest log entry for `ACTIVE` to confirm the fix was applied.
 
 | Log entry | Meaning |
 | --- | --- |
