@@ -14,7 +14,7 @@ A standalone native DLL for testing broken black lines during cutscenes. It sets
 
 In the left capture, strips of the scene show through the black bars at the top and bottom. On the right, the bars are gone and the subtitle remains visible. These are separate captures of the same shot. Click either image to inspect it at full size.
 
-**Test setup** · LMB 0.8.1, Series S profile, 1920×1200 SDR, RTX 4060 Laptop GPU, DLSS Balanced, Ray Reconstruction and Streamline Frame Generation configured at 4×. This comparison covers one cutscene. Frame pacing and long-session stability remain untested.
+**Test setup** · LMB 0.8.1, Series S profile, 1920×1200 SDR, RTX 4060 Laptop GPU, DLSS Balanced, Ray Reconstruction and Streamline Frame Generation configured at 4×.
 
 ## Install
 
