@@ -1,4 +1,4 @@
-// LMB 16:10 Cinematic Fix | experimental x64
+// LMB 16:10 Cinematic Fix | v1.1.0 x64
 // See LMB v0.8.1 apps/larp/src/letterbox.rs and crates/larp-game/src/hooks.rs.
 // Use only as a deferred mod, before the title thread starts.
 #define WIN32_LEAN_AND_MEAN
@@ -70,7 +70,7 @@ static const char* applyHeight(uintptr_t base,bool enable){
     bool flushed=!changed || FlushInstructionCache(GetCurrentProcess(),p,4);
     if(!VirtualProtect(p,4,old,&temp)) return "ERROR restoring protection, exit game";
     if(!flushed) return "ERROR instruction cache, exit game";
-    return changed?"ACTIVE 1920x1200 bar height zero, visual result unverified":"SKIP concurrent change";
+    return changed?"ACTIVE 1920x1200 bar height zero":"SKIP concurrent change";
 }
 static const char* inspect(char* data,bool enable){
     uintptr_t base=0;

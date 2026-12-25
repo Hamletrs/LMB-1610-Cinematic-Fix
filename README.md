@@ -1,28 +1,61 @@
-# LMB 16:10 Cinematic Fix
+# LMB 16:10 Cinematic & HUD Fix
 
-**Experimental v1.0.0 · LMB 0.8.1 · Windows x64 · 1920×1200 SDR**
+**v1.1.0 · LMB 0.8.1 · 1920×1200 SDR · Windows x64**
 
-A standalone native DLL for testing broken black lines during cutscenes. It sets the title's cinematic bar height to zero for one supported output mode. **This removes the bars.** It does not reconstruct their edges or preserve the letterboxed composition.
+[**Download both fixes**](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip) · [SHA-256](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip.sha256) · [Installation](#install) · [Release notes](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/tag/v1.1.0)
 
-[Download v1.0.0](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/tag/v1.0.0) · [Technical notes and testing](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md)
+Two independent native DLLs for 16:10 displays. Install both or choose just the fix you need.
+
+| Module | What changes |
+| --- | --- |
+| **Cinematic Fix** | Removes the broken black bars in cutscenes. Subtitles remain visible in the example below. |
+| **HUD Fix** · Series S profile | Gives the minimap, status bars, prompts, pause map and menus the full 1200-pixel height. |
 
 ## Before and after
 
-| Before · Fix off | After · Fix on |
+A centered 1920×1080 interface leaves **60 pixels above and 60 below** on a 1920×1200 display. HUD Fix uses the full height while preserving the game's own margins. Select any screenshot to open it at full size.
+
+### Pause map
+
+| Before | After |
 | :---: | :---: |
-| [![Black bands split by thin strips of the scene above and below the airport cutscene](docs/images/before.png)](docs/images/before.png) | [![The airport cutscene fills the frame with the subtitle still visible](docs/images/after.png)](docs/images/after.png) |
+| [![Gameplay visible above and below the centered pause map](docs/images/map-before.png)](docs/images/map-before.png) | [![Map reaches the top and bottom of the display](docs/images/map-after.png)](docs/images/map-after.png) |
 
-In the left capture, strips of the scene show through the black bars at the top and bottom. On the right, the bars are gone and the subtitle remains visible. These are separate captures of the same shot. Click either image to inspect it at full size.
+Look above the navigation tabs and below the map. Both strips of gameplay disappear.
 
-**Test setup** · LMB 0.8.1, Series S profile, 1920×1200 SDR, RTX 4060 Laptop GPU, DLSS Balanced, Ray Reconstruction and Streamline Frame Generation configured at 4×.
+### Open-world HUD
+
+| Before | After |
+| :---: | :---: |
+| [![Status bars sit low and the minimap floats above the bottom edge](docs/images/hud-before.png)](docs/images/hud-before.png) | [![Status bars move up and the minimap sits closer to the bottom edge](docs/images/hud-after.png)](docs/images/hud-after.png) |
+
+Compare the status bars at the top left, the account balances at the top right and the minimap at the bottom left. The camera angles differ between captures.
+
+### Pause menu
+
+| Before | After |
+| :---: | :---: |
+| [![Save menu title and controls inset from both edges](docs/images/menu-before.png)](docs/images/menu-before.png) | [![Menu fills the available height with controls near the bottom](docs/images/menu-after.png)](docs/images/menu-after.png) |
+
+The title moves up and the version number and button prompts move down.
+
+### Cutscenes
+
+| Before | After |
+| :---: | :---: |
+| [![Thin strips of the airport scene show through the black bars](docs/images/before.png)](docs/images/before.png) | [![Airport cutscene fills the screen with subtitle visible](docs/images/after.png)](docs/images/after.png) |
+
+Cinematic Fix removes the bars entirely. The two captures show separate playthroughs of the same shot.
 
 ## Install
 
-1. Close the game. Download the release ZIP and its SHA-256 file. Check the ZIP with PowerShell using `Get-FileHash .\LMB-1610-Cinematic-Fix-v1.0.0-win64.zip -Algorithm SHA256`.
-2. Extract the archive outside the game. Copy the two files from its **mods** folder into the **mods** folder next to the LMB launcher. Keep the original executables and configuration. No proxy DLL or separate ASI loader is needed.
-3. Start LMB normally with native mods enabled. Open `mods\LMB1610CinematicFix.dll.log` and read the newest line.
+1. Close the game and launcher. Extract the **win64 ZIP** outside the game folder.
+2. Copy the contents of the ZIP's `mods` folder into the `mods` folder next to `larp-launcher.exe`. For just one fix, copy its DLL and matching empty `.enable` file.
+3. Start LMB with native mods enabled. Check each installed DLL in the **Mods** tab and look for `ACTIVE` in its latest log entry.
 
-### Mods folder and launcher
+**Already using Cinematic Fix v1.0.0?** You can keep it and copy only the two HUD files. No configuration changes, proxy loader or cache rebuild are required.
+
+![Both native DLLs enabled in the LMB Mods tab](docs/images/mods-enabled.png)
 
 ```text
 LMB/
@@ -30,35 +63,22 @@ LMB/
 └── mods/
     ├── LMB1610CinematicFix.dll
     ├── LMB1610CinematicFix.dll.enable
-    └── LMB1610CinematicFix.dll.log     (created at startup)
+    ├── LMB1610Hud.dll
+    └── LMB1610Hud.dll.enable
 ```
 
-In the launcher's **Mods** tab, look for **LMB1610CinematicFix.dll** with the **Native DLL** label and the toggle switched on.
+### Logs and removal
 
-![LMB Mods tab showing LMB1610CinematicFix.dll enabled as a native x64 DLL](docs/images/launcher-mods.png)
+Each module creates its own `.dll.log` alongside the DLL. `ACTIVE` means the change was applied. `PROBE` means diagnostics only. `SKIP` explains why the module did nothing. If you see `ERROR`, close the game and remove the affected module. A missing log leaves activation unconfirmed.
 
-### Confirm activation
+Close the game before making changes. Remove one module's `.enable` file to leave it in diagnostic mode. Remove its DLL, enable file and log to uninstall it. The other module works independently.
 
-The toggle lets LMB load the DLL. Check the latest log entry for `ACTIVE` to confirm the fix was applied.
+## Compatibility
 
-| Log entry | Meaning |
-| --- | --- |
-| ACTIVE | The in-memory height change succeeded. Check the cutscene visually. |
-| PROBE | The signature matches. The enable file is absent, so the plugin only reports compatibility. |
-| SKIP | A guard prevented a change. The log gives the reason. |
-| ERROR | Close the game and disable the plugin before restarting. |
+**Test setup** · LMB 0.8.1, Series S profile, 1920×1200 SDR, RTX 4060 Laptop GPU, DLSS Balanced, Ray Reconstruction and Streamline Frame Generation configured at 4×.
 
-If the log is absent, activation is unconfirmed. Check the loader, version and write access to the mods directory. Do not force a signature match.
+Both modules require the recognized title build 1.0.2.1 and the launcher's native 1920×1200 SDR mode. HUD Fix requires the Series S profile. Other resolutions are excluded. Avoid overlapping letterbox or HUD mods, virtual HUD overrides and display proxies such as VI-Ultrawide. The plugins leave internal rendering resolution, FOV, graphics settings and shader caches alone.
 
-## Disable or uninstall
+[Technical notes and tests](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md) · [GPL-3.0-or-later](LICENSE)
 
-Close the game first. Remove `LMB1610CinematicFix.dll.enable` to keep diagnostic mode only. Restore the empty file to reactivate. For a complete uninstall remove the DLL, its .enable file and its .log. Relaunch the game. No cache cleanup is required.
-
-## Scope
-
-- Only the recognized LMB 0.8.1 builds and title version 1.0.2.1 are targeted. 1920×1080 and all other output modes are excluded.
-- No viewport, scissor, DXGI, D3D12, camera, FOV, internal resolution or upscaler hooks. No shader or pipeline cache edits.
-- Avoid other letterbox mods and display proxies, including VI-Ultrawide. Detection cannot cover every renamed or late-loaded module.
-- Use the native startup loader only. Do not inject or hot-load this DLL.
-
-Author and maintainer: [Hamletrs](https://github.com/Hamletrs). Licensed under [GPL-3.0-or-later](LICENSE). See [third-party credits](CREDITS.md). No game assets, LMB binaries or proprietary SDKs are distributed.
+Author and maintainer: [Hamletrs](https://github.com/Hamletrs).
