@@ -1,8 +1,10 @@
-# LMB 16:10 Cinematic & HUD Fix
+# 16:10 HUD & Cinematic Fix
+
+### For Larp More Better (LMB)
 
 **v1.1.0 · LMB 0.8.1 · 1920×1200 SDR · Windows x64**
 
-[**Download both fixes**](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip) · [SHA-256](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip.sha256) · [Installation](#install) · [Release notes](https://github.com/Hamletrs/LMB-1610-Cinematic-Fix/releases/tag/v1.1.0)
+[**Download both fixes**](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip) · [SHA-256](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip.sha256) · [Installation](#install) · [Release notes](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/tag/v1.1.0)
 
 Two independent native DLLs for 16:10 displays. Install both or choose just the fix you need.
 
@@ -82,3 +84,5 @@ Both modules require the recognized title build 1.0.2.1 and the launcher's nativ
 [Technical notes and tests](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md) · [GPL-3.0-or-later](LICENSE)
 
 Author and maintainer: [Hamletrs](https://github.com/Hamletrs).
+
+> This is an independent, unofficial community modification for Larp More Better (LMB). All trademarks and game content belong to their respective owners. No original game files are distributed.
