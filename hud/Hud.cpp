@@ -1,4 +1,4 @@
-// LMB 16:10 HUD companion | v1.1.0 | GPL-3.0-or-later | deferred startup only
+// LMB 16:10 HUD companion | v1.1.1 | GPL-3.0-or-later | deferred startup only
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <stdint.h>
@@ -34,6 +34,18 @@ static bool readSession(){
     return ok && strlen(session)==n;
 }
 #include "Layout.h"
+#include "Ring.h"
+
+static const char* installHud(uintptr_t base,bool enable){
+    const char* layout=applyLayout(base,enable);
+    if(strncmp(layout,"ACTIVE",6)) return layout;
+    // Only touch the reticle once the full-height plane is known to be live.
+    // On a conflict keep the verified v1.1.0 layout and report both outcomes.
+    const char* ring=applyRing(base,true);
+    static char result[192];
+    sprintf_s(result,"%s | %s",layout,ring);
+    return result;
+}
 static const char* inspect(char* data,bool enable){
     uintptr_t base=0;
     int stage=0; bool seriesS=false;
@@ -61,7 +73,7 @@ static const char* inspect(char* data,bool enable){
         }
         line=end+1;
     }
-    return stage==3 && seriesS?applyLayout(base,enable):"SKIP no confirmed 1920x1200 session";
+    return stage==3 && seriesS?installHud(base,enable):"SKIP no confirmed 1920x1200 session";
 }
 static bool localDxgi(){
     HMODULE dx=GetModuleHandleW(L"dxgi.dll");
@@ -99,7 +111,7 @@ static void start(HMODULE mod){
     else msg=readSession()?inspect(session,enable):"SKIP stdout unavailable";
     SYSTEMTIME t; GetSystemTime(&t);
     char line[256];
-    int len=sprintf_s(line,"%04u-%02u-%02uT%02u:%02u:%02uZ pid=%lu HUD-v1.1.0 LMB 0.8.1 %s\r\n",
+    int len=sprintf_s(line,"%04u-%02u-%02uT%02u:%02u:%02uZ pid=%lu HUD-v1.1.1 LMB 0.8.1 %s\r\n",
         t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,GetCurrentProcessId(),msg);
     DWORD written;
     if(len>0) WriteFile(log,line,len,&written,nullptr);

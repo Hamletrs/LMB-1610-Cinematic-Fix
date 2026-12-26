@@ -13,6 +13,11 @@ void simulate(BYTE* p,const BYTE* data,size_t n){
     memcpy(p,data,n);
     assert(VirtualProtect(p,n,prev,&tmp));
 }
+static void setFloat(float* p,float f){*p=f;}
+static float bindFloat(float* p,int second,int kind,int fourth,int fifth){
+    assert(second==44 && (kind==7 || kind==1) && fourth==90 && fifth==64);
+    return *p;
+}
 int wmain(int argc,wchar_t** argv){
     if(argc!=3)return 2;
     HMODULE dll=LoadLibraryW(argv[1]);
@@ -56,7 +61,19 @@ int wmain(int argc,wchar_t** argv){
         check(!strncmp(run(true),"SKIP",4) && !strncmp(run(false),"PROBE",5),"transaction rollback");
     }
     failAt=-1;
-    check(!strncmp(run(true),"ACTIVE",6),"1920x1200 transaction");
+    uintptr_t base=(uintptr_t)b;
+    check(!strncmp(applyRing(base,true),"SKIP HUD",8),"reticle requires active HUD");
+    simulate(b+bindCall,&bad,1);
+    check(strstr(run(true),"| SKIP reticle conflict")!=nullptr,"foreign hook preserved");
+    simulate(b+bindCall,bindSite+15,1);
+    forceRollback=true;
+    check(!strcmp(applyRing(base,true),"SKIP transaction") &&
+          !strncmp(applyRing(base,false),"PROBE",5),"reticle rollback");
+    forceRollback=false;
+    simulate(b+cave,stageCode,sizeof(stageCode));simulate(b+pool,poolCode,5);
+    simulate(b+writer,uiCode,sizeof(uiCode));
+    check(strstr(run(true),"| ACTIVE map reticle")!=nullptr,"combined 1920x1200 activation");
+    check(!strncmp(applyRing(base,true),"SKIP",4),"no duplicate map hook");
     check(flags[0]==protection(b+cave) && flags[1]==protection(b+pool) && flags[2]==protection(b+writer),
         "page protections restored");
     check(get<DWORD>(b+cave+17)==3840 && get<DWORD>(b+cave+21)==2400 &&
@@ -67,5 +84,25 @@ int wmain(int argc,wchar_t** argv){
     check(!strncmp(run(true),"SKIP",4),"no double application");
     auto margin=[](int h){return 3840*9==h*16?(1200-1920*9/16)/2:0;};
     check(margin(2160)==60 && margin(2400)==0,"viewport model (not rendered)");
-    UnmapViewOfFile(b);CloseHandle(image);CloseHandle(f);
+    int sy,by;memcpy(&sy,b+yCall+1,4);memcpy(&by,b+bindCall+1,4);
+    auto start=base+yCall+5+sy;auto bind=base+bindCall+5+by;
+    auto state=(State*)(start+4096);
+    check(bind-start==(uintptr_t)RingBind-(uintptr_t)RingStart && state->set==base+setter &&
+           state->bind==base+binder && state->vt==base+table,"original destinations and offsets");
+    // Execute only the companion code with mock endpoints. No title code is called.
+    state->set=(uintptr_t)&setFloat;state->bind=(uintptr_t)&bindFloat;
+    auto set=(decltype(&setFloat))start;
+    auto show=(decltype(&bindFloat))bind;
+    struct Handler{uintptr_t vt;BYTE pad[0x138];float x,y;} h{base+table,{},1920.f,1200.f};
+    static_assert(offsetof(Handler,y)==0x144);
+    check(show(&h.y,44,7,90,64)==1200.f,"untracked value untouched");
+    for(int py=0;py<=1200;py++){
+        float real=py*2.f;set(&h.y,real);
+        float drawn=show(&h.y,44,7,90,64);
+        assert((drawn+120.f)/2.f==py && h.y==real && show(&h.x,44,7,90,64)==1920.f);
+    }
+    check(true,"1201 Y positions: visual alignment model, raw Y and X preserved");
+    check(show(&h.y,44,1,90,64)==2400.f,"wrong type ignored");
+    h.vt=0;check(show(&h.y,44,7,90,64)==2400.f,"other handler ignored");
+    UnmapViewOfFile(b);CloseHandle(image);CloseHandle(f);VirtualFree((void*)start,0,MEM_RELEASE);
 }

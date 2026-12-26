@@ -2,16 +2,18 @@
 
 ### For Larp More Better (LMB)
 
-**v1.1.0 · LMB 0.8.1 · 1920×1200 SDR · Windows x64**
+**v1.1.1 · LMB 0.8.1 · 1920×1200 SDR · Windows x64**
 
-[**Download both fixes**](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip) · [SHA-256](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/download/v1.1.0/LMB-1610-Cinematic-HUD-Fix-v1.1.0-win64.zip.sha256) · [Installation](#install) · [Release notes](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/tag/v1.1.0)
+[**Download both fixes**](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/download/v1.1.1/LMB-1610-Cinematic-HUD-Fix-v1.1.1-win64.zip) · [SHA-256](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/download/v1.1.1/LMB-1610-Cinematic-HUD-Fix-v1.1.1-win64.zip.sha256) · [Installation](#install) · [Release notes](https://github.com/Hamletrs/LMB-16-10-HUD-Cinematic-Fix/releases/tag/v1.1.1)
 
 Two independent native DLLs for 16:10 displays. Install both or choose just the fix you need.
 
 | Module | What changes |
 | --- | --- |
 | **Cinematic Fix** | Removes the broken black bars in cutscenes. Subtitles remain visible in the example below. |
-| **HUD Fix** · Series S profile | Gives the minimap, status bars, prompts, pause map and menus the full 1200-pixel height. |
+| **HUD Fix** · Series S profile | Gives the minimap, status bars, prompts, pause map and menus the full 1200-pixel height. Aligns the controller reticle with the selected map destination. |
+
+**New in v1.1.1** · Controller users can aim directly at a map icon. HUD Fix now accounts for the 60-pixel vertical offset between the visible ring and the selection point. No third DLL is needed.
 
 ## Before and after
 
@@ -54,6 +56,8 @@ Cinematic Fix removes the bars entirely. The two captures show separate playthro
 1. Close the game and launcher. Extract the **win64 ZIP** outside the game folder.
 2. Copy the contents of the ZIP's `mods` folder into the `mods` folder next to `larp-launcher.exe`. For just one fix, copy its DLL and matching empty `.enable` file.
 3. Start LMB with native mods enabled. Check each installed DLL in the **Mods** tab and look for `ACTIVE` in its latest log entry.
+
+**Upgrading from v1.1.0?** Close the game and replace only `LMB1610Hud.dll`. Keep the matching `.enable` file. If you tested the separate map fix, move `LMB1610MapRing.dll` and its `.enable` file out of the mods folder before restarting. The HUD log should show both `ACTIVE Series S` and `ACTIVE map reticle` on the same line. A second status of `SKIP` means the layout is active but the reticle adjustment was skipped.
 
 **Already using Cinematic Fix v1.0.0?** You can keep it and copy only the two HUD files. No configuration changes, proxy loader or cache rebuild are required.
 

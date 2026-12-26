@@ -7,3 +7,7 @@
 ## HUD layout
 
 The Series S companion adapts the UI allocation and layout calculations in [hooks.rs](https://github.com/larp-more-better/larp-more-better/blob/v0.8.1/apps/larp/src/hooks.rs) and [planes.rs](https://github.com/larp-more-better/larp-more-better/blob/v0.8.1/crates/larp-gpu/src/planes.rs) by the LMB contributors. The standalone C++ implementation adds a Series S guard, startup checks and rollback. Gameplay screenshots are provided by Hamletrs for comparison. Rights to the depicted game remain with their respective owners.
+
+## Map reticle
+
+The coordinate conversion and map handler checks follow [mapmouse.rs](https://github.com/larp-more-better/larp-more-better/blob/v0.8.1/crates/larp-hle/src/mapmouse.rs) by the LMB contributors (GPL-3.0-or-later). Hamletrs adapted the correction for the Series S 16:10 layout and integrated it into HUD Fix.

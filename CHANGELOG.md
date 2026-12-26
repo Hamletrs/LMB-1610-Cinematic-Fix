@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.1 — Controller map selection
+
+- Align the pause-map reticle with the selected destination on the 1920×1200 Series S layout.
+- Include the correction in HUD Fix. Cinematic Fix remains independent and unchanged.
+- Log reticle activation separately within the HUD log and skip conflicting map hooks.
+
 ## v1.1.0 — Cinematic & HUD Fix
 
 - First stable bundle with two independently selectable native modules.
